@@ -95,3 +95,6 @@
     gap: 30px;
   }
 }
+@media only screen and (max-width: 767px) {
+.about-left, .about-right{width: 100%;}
+}
