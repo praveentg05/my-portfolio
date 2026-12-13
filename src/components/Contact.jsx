@@ -75,7 +75,6 @@ function Contact() {
               I'm always interested in discussing
               new opportunities and exciting projects.
             </p>
-
             <div className="contact-item">
               <span>📧</span>
               <div>
