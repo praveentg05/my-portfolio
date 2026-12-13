@@ -3,7 +3,8 @@ import React from "react";
 import {
   FaGithub,
   FaLinkedin,
-  FaInstagram
+  FaInstagram,
+  FaEnvelope
 } from "react-icons/fa";
 
 import "./Home.css";
@@ -53,16 +54,16 @@ function Home() {
 
           <div className="home-social">
 
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
+            <a href="https://github.com/praveentg05" target="_blank" rel="noreferrer">
               <FaGithub />
             </a>
 
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/praveen-t-4386ab213/" target="_blank" rel="noreferrer">
               <FaLinkedin />
             </a>
 
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-              <FaInstagram />
+            <a href="mailto:tg.praveenece@gmail.com" target="_blank" rel="noreferrer">
+              <FaEnvelope />
             </a>
 
           </div>

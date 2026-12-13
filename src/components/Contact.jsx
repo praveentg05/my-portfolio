@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import "./Contact.css";
 
@@ -11,6 +10,9 @@ function Contact() {
     message: ""
   });
 
+  const [result, setResult] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -18,16 +20,33 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setResult("");
 
-    const { name, email, subject, message } = formData;
+    const data = new FormData(e.target);
+    data.append("access_key", "a970fdba-227c-4049-a316-4c1fca60b76d");
 
-    const mailtoLink = `mailto:YOUR_EMAIL@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
-    )}`;
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: data
+      });
 
-    window.location.href = mailtoLink;
+      const json = await response.json();
+
+      if (json.success) {
+        setResult("Message sent successfully! I'll get back to you soon.");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setResult("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      setResult("Network error. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -69,7 +88,7 @@ function Contact() {
               <span>💼</span>
               <div>
                 <h4>LinkedIn</h4>
-                <p><a href="https://www.linkedin.com/in/praveen-t-4386ab213?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">Connect with me professionally</a></p>
+                <p><a href="https://www.linkedin.com/in/praveen-t-4386ab213?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">Connect with me professionally</a></p>
               </div>
             </div>
 
@@ -121,9 +140,11 @@ function Contact() {
               required
             ></textarea>
 
-            <button type="submit">
-              Send Message →
+            <button type="submit" disabled={loading}>
+              {loading ? "Sending..." : "Send Message →"}
             </button>
+
+            {result && <p className="form-result">{result}</p>}
 
           </form>
 

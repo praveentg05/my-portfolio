@@ -6,8 +6,9 @@
   padding: 20px 8%;
   background: #10101c;
   color: #fff;
-  position: relative;
+  position: sticky;
   z-index: 1000;
+  top: 0;
 }
 
 .logo {
